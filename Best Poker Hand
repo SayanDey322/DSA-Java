@@ -1,4 +1,4 @@
-class Solution {
+class Solution { 
     public String bestHand(int[] ranks, char[] suits) {
         boolean flush = true;
 
