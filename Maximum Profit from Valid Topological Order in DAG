@@ -1,0 +1,40 @@
+class Solution {
+    public int maxProfit(int n, int[][] edges, int[] score) {
+        int[] pre = new int[n];
+
+        for (int[] edge : edges) {
+            pre[edge[1]] |= (1 << edge[0]);
+        }
+
+        int total = 1 << n;
+        int[] dp = new int[total];
+
+        java.util.Arrays.fill(dp, -1);
+        dp[0] = 0;
+
+        for (int mask = 0; mask < total; mask++) {
+            if (dp[mask] == -1) continue;
+
+            int pos = Integer.bitCount(mask) + 1;
+            int remaining = (total - 1) ^ mask;
+
+            while (remaining != 0) {
+                int bit = remaining & -remaining;
+                remaining ^= bit;
+
+                int i = Integer.numberOfTrailingZeros(bit);
+
+                if ((mask & pre[i]) == pre[i]) {
+                    int nextMask = mask | bit;
+
+                    dp[nextMask] = Math.max(
+                        dp[nextMask],
+                        dp[mask] + score[i] * pos
+                    );
+                }
+            }
+        }
+
+        return dp[total - 1];
+    }
+}
